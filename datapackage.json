@@ -1,7 +1,7 @@
 {
   "name": "us-senate-cloture-votes",
   "title": "US Senate Votes to End Debate (Cloture)",
-  "description": "Every US Senate vote to end debate, the way to stop a filibuster, since 1987, with totals for each Congress. The Senate has held about 330 since January 2025, three times as many as in 2007–08.",
+  "description": "Every US Senate vote to end debate, the way to stop a filibuster, since 1987, with totals for each Congress. The Senate has held about 330 since January 2025, the most in any Congress since 1987. Most were on nominations, which have mostly needed only a majority since 2013.",
   "keywords": [
     "senate cloture votes",
     "filibuster statistics",
@@ -304,7 +304,7 @@
           {
             "name": "nominees",
             "type": "integer",
-            "description": "People covered by a vote on nominations. Blank for other votes.",
+            "description": "Number of nominations a vote covers. One person can have more than one. Blank for other votes.",
             "constraints": {
               "minimum": 1
             }

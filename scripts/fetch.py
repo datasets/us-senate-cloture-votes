@@ -5,7 +5,7 @@ Voteview's file (15 MB, every Senate roll call since 1789) is not kept. Its addr
 into archive/sources.json, and two extracts are written:
   archive/roll-calls.csv      roll calls since the 100th Congress (1987) labelled as cloture votes, plus
                               those labelled only "On the Motion" or "On the Motion to Proceed"
-  archive/full-questions.csv  the full wording of those vaguely labelled ones, from Voteview's API.
+  archive/full-questions.csv  the full wording of those vaguely labelled ones, or their title if that is what says cloture, from Voteview's API.
                               The file's short label hides about 20 cloture votes. Only new ones are asked for.
 No individual senator's vote is kept.
 """
@@ -59,7 +59,9 @@ full = {r["id"]: r["question"] for r in csv.DictReader(open(qfile))} if qfile.ex
 todo = [r["id"] for r in keep if r["vote_question"] in VAGUE and r["id"] not in full]
 for i in range(0, len(todo), 40):
     for x in json.loads(get(API + ",".join(todo[i:i + 40])))["rollcalls"]:
-        full[x["id"]] = " ".join((x.get("vote_question_text") or x.get("vote_title") or "").split())
+        title, text = x.get("vote_title") or "", x.get("vote_question_text") or ""
+        # one vote (RS1120040) is a cloture vote by its title only; votes to reconsider mention cloture later in the title
+        full[x["id"]] = " ".join((title if title.lower().startswith("motion to invoke cloture") else text or title).split())
     time.sleep(1)
 missing = [i for i in todo if not full.get(i)]
 if missing:

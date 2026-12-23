@@ -16,7 +16,7 @@ Congress: votes, agreed | nominations, agreed | group resolutions | legislation 
 109 2005–06 complete to 2006-12-09: 54 34 | 12 9 | 0 | 42 25 | 0 | published 54, 34
 110 2007–08 complete to 2008-12-11: 112 61 | 1 1 | 0 | 111 60 | 0 | published 112, 61
 111 2009–10 complete to 2010-12-22: 91 63 | 12 10 | 0 | 79 53 | 0 | published 91, 63
-112 2011–12 complete to 2013-01-01: 72 40 | 11 5 | 0 | 61 35 | 0 | published 73, 41
+112 2011–12 complete to 2013-01-01: 73 41 | 11 5 | 0 | 62 36 | 0 | published 73, 41
 113 2013–14 complete to 2014-12-16: 218 187 | 150 143 | 0 | 68 44 | 131 | published 218, 187
 114 2015–16 complete to 2016-12-10: 123 60 | 2 2 | 0 | 121 58 | 2 | published 124, 61
 115 2017–18 complete to 2018-12-21: 167 156 | 127 126 | 0 | 40 30 | 126 | published 167, 156
@@ -24,9 +24,9 @@ Congress: votes, agreed | nominations, agreed | group resolutions | legislation 
 117 2021–22 complete to 2022-12-22: 289 270 | 243 241 | 0 | 46 29 | 243 | published 289, 270
 118 2023–24 complete to 2024-12-21: 241 228 | 210 208 | 0 | 31 20 | 210 | published 241, 227
 119 2025–26 unfinished to 2026-12-20: 327 278 | 239 238 | 8 | 80 34 | 244 
-rows: 2420 20
+rows: 2421 20
 2025-26 over 2007-08: 2.92; nominations' share in 2025-26: 0.731
-legislation and treaties since 1987: 1117 votes, 562 agreed
+legislation and treaties since 1987: 1118 votes, 563 agreed
 nominations, 1987 to 2012: 80 | from 2013: 1215
 needing only a majority: 1200 rejected: [('2014-03-05', '47', '52'), ('2020-11-17', '47', '50'), ('2020-12-19', '39', '48'), ('2020-12-19', '39', '48'), ('2022-03-30', '47', '53'), ('2022-04-26', '47', '51'), ('2023-11-28', '44', '51'), ('2024-12-11', '49', '50')]
 2013-14 nomination votes needing three fifths / a majority: Counter({'majority of those voting': 131, 'three fifths of all senators': 19})
@@ -38,7 +38,7 @@ most votes on one item: [(('119', 'HR5371'), 15), (('100', 'S2'), 8), (('107', '
 ties agreed: 15
 two thirds needed: [('2006-03-09', 'S2349'), ('2006-03-28', 'S2349'), ('2007-01-16', 'S1'), ('2007-01-17', 'S1'), ('2007-08-02', 'S1')]
 three fifths needed, yes votes among those agreed, lowest: 60
-rejected though more voted yes than no: 498 of 1215
+rejected though more voted yes than no: 498 of 1216
 119th legislation, by item: [('HR5371', 15), ('HR7147', 7), ('S2882', 5), ('S1582', 4), ('HR6644', 4)]
 ```
 
@@ -51,6 +51,6 @@ Rule changes and where they are stated:
 - 11 September 2025, resolutions grouping nominations, and 17 September 2025, the groups themselves: CRS R48729. Roll calls 515 (45-53) and 524 (47-52) of 2025.
 - No later change: Voteview has no roll call after 17 September 2025 and up to 20 December 2026 on a ruling of the chair, and no vote on a bill in that time was agreed with fewer than 60 yes votes. A change made without a roll call would not show.
 
-Labels changed from Voteview's file: 19 votes labelled "On the Motion" (see `question` in the data, and archive/full-questions.csv), and the number needed for 12 votes: 1999-07-01, 1999-11-19, 2000-07-26, 2000-07-27, 2002-04-10, 2003-11-14, 2006-05-26, 2019-09-18, 2020-09-10, 2020-10-21, 2022-02-17, 2022-05-11.
+Labels changed from Voteview's file: 19 votes labelled "On the Motion" and one, RS1120040 of 14 March 2011, labelled "On the Motion to Proceed" (its title and the Congressional Record, page S1590, say cloture; see `question` in the data, and archive/full-questions.csv), and the number needed for 12 votes: 1999-07-01, 1999-11-19, 2000-07-26, 2000-07-27, 2002-04-10, 2003-11-14, 2006-05-26, 2019-09-18, 2020-09-10, 2020-10-21, 2022-02-17, 2022-05-11.
 
 senate.gov's own table (clotureCounts.htm) refuses scripts, so it was not used. Published counts are Brookings Vital Statistics on Congress table 6-7 (April 2026), which draws on CRS and the Senate.
