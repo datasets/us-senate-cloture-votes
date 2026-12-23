@@ -1,0 +1,918 @@
+{
+  "name": "us-senate-cloture-votes",
+  "title": "US Senate Votes to End Debate (Cloture)",
+  "description": "Every US Senate vote to end debate, the way to stop a filibuster, since 1987, with totals for each Congress. The Senate has held about 330 since January 2025, three times as many as in 2007–08.",
+  "keywords": [
+    "senate cloture votes",
+    "filibuster statistics",
+    "cloture votes by congress",
+    "us senate",
+    "votes to end debate",
+    "senate nominations",
+    "nuclear option",
+    "rule xxii",
+    "us congress"
+  ],
+  "licenses": [
+    {
+      "name": "Voteview terms (free download, citation requested)",
+      "path": "https://voteview.com/data",
+      "title": "No licence stated. Voteview asks users to cite the dataset. The votes are public record."
+    },
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "DataHub's compilation and documentation only; Voteview's data remains under Voteview's own terms"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Voteview (UCLA): Congressional Roll-Call Votes Database, Senate roll calls. Lewis, Poole, Rosenthal, Boche, Rudkin and Sonnet (2026)",
+      "path": "https://voteview.com/data"
+    },
+    {
+      "title": "Congressional Research Service, reports R43331, R44819, R48729, RL30360 and RL31980 on the cloture rule",
+      "path": "https://www.everycrsreport.com/reports/R48729.html"
+    },
+    {
+      "title": "Brookings Institution, Vital Statistics on Congress, table 6-7 (used only to check the counts)",
+      "path": "https://www.brookings.edu/wp-content/uploads/2026/04/6-7-Full.pdf"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 60,
+    "gate": {
+      "minRows": 2420,
+      "maxKeyLoss": 0.01,
+      "resources": {
+        "cloture-votes": {
+          "key": "vote_id"
+        },
+        "by-congress": {
+          "minRows": 20,
+          "key": "congress"
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "path": "data/by-congress.csv",
+      "name": "by-congress",
+      "title": "Votes to end debate in each Congress, by result and by what they were on",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "congress",
+            "type": "integer",
+            "description": "Number of the Congress.",
+            "constraints": {
+              "required": true,
+              "minimum": 100,
+              "unique": true
+            }
+          },
+          {
+            "name": "years",
+            "type": "string",
+            "description": "The two years of that Congress, such as 2025–26.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "first_year",
+            "type": "integer",
+            "description": "Year the Congress began. Useful for sorting.",
+            "constraints": {
+              "required": true,
+              "minimum": 1987
+            }
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "Unfinished if the Congress hadn't ended when the data was fetched, so its counts can still grow.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "complete",
+                "unfinished"
+              ]
+            }
+          },
+          {
+            "name": "last_roll_call",
+            "type": "date",
+            "description": "Day of the last Senate roll call of any kind in that Congress in the source.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "cloture_votes",
+            "type": "integer",
+            "description": "Votes held on ending debate.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "agreed",
+            "type": "integer",
+            "description": "Votes in which the Senate agreed to end debate.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "rejected",
+            "type": "integer",
+            "description": "Votes in which it didn't.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "on_nominations",
+            "type": "integer",
+            "description": "Votes on nominations. A vote on a group of nominees counts once.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "on_nominations_agreed",
+            "type": "integer",
+            "description": "Votes on nominations in which the Senate agreed to end debate.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "on_group_resolutions",
+            "type": "integer",
+            "description": "Votes on resolutions that let the Senate consider many nominations at once. Not included in on_nominations.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "on_legislation_and_treaties",
+            "type": "integer",
+            "description": "Votes on bills, resolutions, amendments and treaties. Doesn't include the resolutions counted in on_group_resolutions.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "on_legislation_and_treaties_agreed",
+            "type": "integer",
+            "description": "Votes on legislation and treaties in which the Senate agreed to end debate.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "needing_only_a_majority",
+            "type": "integer",
+            "description": "Votes that needed only a majority of those voting, under the changes of 2013, 2017 and 2025.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "congress"
+        ]
+      }
+    },
+    {
+      "path": "data/cloture-votes.csv",
+      "name": "cloture-votes",
+      "title": "Every Senate vote to end debate since 1987",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "vote_id",
+            "type": "string",
+            "description": "Voteview's ID for the roll call. The vote's page is voteview.com/rollcall/ followed by this ID.",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "congress",
+            "type": "integer",
+            "description": "Number of the Congress. The 119th is January 2025 to January 2027.",
+            "constraints": {
+              "required": true,
+              "minimum": 100
+            }
+          },
+          {
+            "name": "years",
+            "type": "string",
+            "description": "The two years of that Congress, such as 2025–26. It ends on 3 January of the next year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Day of the vote.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "session",
+            "type": "integer",
+            "description": "Session of the Congress: 1 is the first year, 2 the second.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "name": "roll_call_number",
+            "type": "integer",
+            "description": "The Senate's own number for the vote, which starts again at 1 each session. Blank for 1987–88, when the source doesn't give it.",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "question",
+            "type": "string",
+            "description": "What the Senate was asked, in the source's words.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "vote_on",
+            "type": "string",
+            "description": "What debate was about. A resolution to group nominations lets the Senate take up many nominations at once. Legislation covers bills, resolutions and amendments to them.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "nomination",
+                "group of nominations",
+                "resolution to group nominations",
+                "legislation",
+                "treaty"
+              ]
+            }
+          },
+          {
+            "name": "item_number",
+            "type": "string",
+            "description": "Number of the bill (HR, S), resolution, treaty or nomination (PN). Blank for groups of nominations, and where the source gives none."
+          },
+          {
+            "name": "subject",
+            "type": "string",
+            "description": "Description of the bill, amendment or nominee, from the source. In capitals for 1987–88.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "nominees",
+            "type": "integer",
+            "description": "People covered by a vote on nominations. Blank for other votes.",
+            "constraints": {
+              "minimum": 1
+            }
+          },
+          {
+            "name": "needed",
+            "type": "string",
+            "description": "Yes votes needed to end debate. Three fifths of all senators is normally 60.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "three fifths of all senators",
+                "two thirds of those voting",
+                "majority of those voting"
+              ]
+            }
+          },
+          {
+            "name": "yes_votes",
+            "type": "integer",
+            "description": "Senators voting to end debate. Doesn't include a Vice President's vote to break a tie.",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "no_votes",
+            "type": "integer",
+            "description": "Senators voting against ending debate.",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "result",
+            "type": "string",
+            "description": "Whether the Senate agreed to end debate.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "agreed",
+                "rejected"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "vote_id"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "votes-per-congress",
+      "title": "The US Senate has held about 330 votes to end debate since January 2025, and nearly three in four were on nominations",
+      "description": "Votes to end debate (cloture votes) in each two-year Congress. 2025–26 has the most since 1987, though it isn't over. Votes on bills and other business peaked at 121 in 2015–16. Since 2013 most nominations have needed only a majority, so totals before and after aren't like for like.",
+      "resources": [
+        "by-congress"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "padding": {
+          "right": 120
+        },
+        "config": {
+          "view": {
+            "stroke": null
+          }
+        },
+        "transform": [
+          {
+            "calculate": "toNumber(datum.first_year)",
+            "as": "fy"
+          },
+          {
+            "calculate": "toNumber(datum.on_nominations)",
+            "as": "hi"
+          },
+          {
+            "calculate": "toNumber(datum.cloture_votes) - toNumber(datum.on_nominations)",
+            "as": "lo"
+          },
+          {
+            "calculate": "datum.lo + datum.hi",
+            "as": "tot"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "fy",
+                "as": "lastfy"
+              }
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.congress) + 'th Congress, ' + datum.years",
+            "as": "cname"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "years",
+            "type": "ordinal",
+            "title": "Two-year Congress (2025–26 is unfinished)",
+            "sort": {
+              "field": "fy",
+              "op": "max",
+              "order": "ascending"
+            },
+            "axis": {
+              "values": [
+                "1989–90",
+                "1993–94",
+                "1997–98",
+                "2001–02",
+                "2005–06",
+                "2009–10",
+                "2013–14",
+                "2017–18",
+                "2021–22",
+                "2025–26"
+              ],
+              "labelAngle": 0,
+              "labelOverlap": true,
+              "ticks": false,
+              "domain": false,
+              "labelPadding": 6,
+              "grid": false
+            },
+            "scale": {
+              "paddingInner": 0.18
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "lo",
+                "type": "quantitative",
+                "title": "Votes to end debate",
+                "scale": {
+                  "domain": [
+                    0,
+                    350
+                  ]
+                },
+                "axis": {
+                  "tickCount": 6
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "cname",
+                  "title": "Congress"
+                },
+                {
+                  "field": "tot",
+                  "title": "Votes to end debate"
+                },
+                {
+                  "field": "hi",
+                  "title": "On nominations"
+                },
+                {
+                  "field": "lo",
+                  "title": "On bills and other business"
+                },
+                {
+                  "field": "status",
+                  "title": "Status"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#b6bcc6"
+            },
+            "encoding": {
+              "y": {
+                "field": "lo",
+                "type": "quantitative"
+              },
+              "y2": {
+                "field": "tot"
+              },
+              "tooltip": [
+                {
+                  "field": "cname",
+                  "title": "Congress"
+                },
+                {
+                  "field": "tot",
+                  "title": "Votes to end debate"
+                },
+                {
+                  "field": "hi",
+                  "title": "On nominations"
+                },
+                {
+                  "field": "lo",
+                  "title": "On bills and other business"
+                },
+                {
+                  "field": "status",
+                  "title": "Status"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.fy === datum.lastfy"
+              },
+              {
+                "calculate": "datum.lo / 2",
+                "as": "ypos"
+              },
+              {
+                "calculate": "'Bills and|other business'",
+                "as": "txt"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 20,
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#111827",
+              "lineBreak": "|"
+            },
+            "encoding": {
+              "y": {
+                "field": "ypos",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "txt"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.fy === datum.lastfy"
+              },
+              {
+                "calculate": "datum.lo + datum.hi / 2",
+                "as": "ypos"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 20,
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#6b7280",
+              "lineBreak": "|"
+            },
+            "encoding": {
+              "y": {
+                "field": "ypos",
+                "type": "quantitative"
+              },
+              "text": {
+                "value": "Nominations"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.fy === datum.lastfy"
+              },
+              {
+                "calculate": "datum.tot + (datum.status === 'unfinished' ? ' so far' : '')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": 17,
+              "dy": -10,
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "tot",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.fy === 2013"
+              },
+              {
+                "calculate": "datum.tot + 57",
+                "as": "ypos"
+              },
+              {
+                "calculate": "'From November 2013, most nominations|need only a majority, not 60 votes'",
+                "as": "txt"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": 12,
+              "fontSize": 12,
+              "color": "#4b5563",
+              "lineBreak": "|",
+              "baseline": "middle"
+            },
+            "encoding": {
+              "y": {
+                "field": "ypos",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "txt"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "bills-agreed-rejected",
+      "title": "Since 1987 about half of Senate votes to end debate on bills have succeeded. In 2025–26 it is 34 of 80 so far",
+      "description": "Votes to end debate on bills, other measures and treaties in each two-year Congress. Nearly all needed 60 yes votes throughout. Nominations and resolutions to group them are left out. 2015–16 had the most votes, 121, and the Senate agreed to end debate in 58 of them.",
+      "resources": [
+        "by-congress"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "padding": {
+          "right": 120
+        },
+        "config": {
+          "view": {
+            "stroke": null
+          }
+        },
+        "transform": [
+          {
+            "calculate": "toNumber(datum.first_year)",
+            "as": "fy"
+          },
+          {
+            "calculate": "toNumber(datum.on_legislation_and_treaties_agreed)",
+            "as": "lo"
+          },
+          {
+            "calculate": "toNumber(datum.on_legislation_and_treaties) - toNumber(datum.on_legislation_and_treaties_agreed)",
+            "as": "hi"
+          },
+          {
+            "calculate": "datum.lo + datum.hi",
+            "as": "tot"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "fy",
+                "as": "lastfy"
+              }
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.congress) + 'th Congress, ' + datum.years",
+            "as": "cname"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "years",
+            "type": "ordinal",
+            "title": "Two-year Congress (2025–26 is unfinished)",
+            "sort": {
+              "field": "fy",
+              "op": "max",
+              "order": "ascending"
+            },
+            "axis": {
+              "values": [
+                "1989–90",
+                "1993–94",
+                "1997–98",
+                "2001–02",
+                "2005–06",
+                "2009–10",
+                "2013–14",
+                "2017–18",
+                "2021–22",
+                "2025–26"
+              ],
+              "labelAngle": 0,
+              "labelOverlap": true,
+              "ticks": false,
+              "domain": false,
+              "labelPadding": 6,
+              "grid": false
+            },
+            "scale": {
+              "paddingInner": 0.18
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "lo",
+                "type": "quantitative",
+                "title": "Votes to end debate on bills",
+                "scale": {
+                  "domain": [
+                    0,
+                    140
+                  ]
+                },
+                "axis": {
+                  "tickCount": 6
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "cname",
+                  "title": "Congress"
+                },
+                {
+                  "field": "tot",
+                  "title": "Votes on bills"
+                },
+                {
+                  "field": "lo",
+                  "title": "Agreed"
+                },
+                {
+                  "field": "hi",
+                  "title": "Rejected"
+                },
+                {
+                  "field": "status",
+                  "title": "Status"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#b6bcc6"
+            },
+            "encoding": {
+              "y": {
+                "field": "lo",
+                "type": "quantitative"
+              },
+              "y2": {
+                "field": "tot"
+              },
+              "tooltip": [
+                {
+                  "field": "cname",
+                  "title": "Congress"
+                },
+                {
+                  "field": "tot",
+                  "title": "Votes on bills"
+                },
+                {
+                  "field": "lo",
+                  "title": "Agreed"
+                },
+                {
+                  "field": "hi",
+                  "title": "Rejected"
+                },
+                {
+                  "field": "status",
+                  "title": "Status"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.fy === datum.lastfy"
+              },
+              {
+                "calculate": "datum.lo / 2",
+                "as": "ypos"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 20,
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#111827",
+              "lineBreak": "|"
+            },
+            "encoding": {
+              "y": {
+                "field": "ypos",
+                "type": "quantitative"
+              },
+              "text": {
+                "value": "Agreed"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.fy === datum.lastfy"
+              },
+              {
+                "calculate": "datum.lo + datum.hi / 2",
+                "as": "ypos"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 20,
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#6b7280",
+              "lineBreak": "|"
+            },
+            "encoding": {
+              "y": {
+                "field": "ypos",
+                "type": "quantitative"
+              },
+              "text": {
+                "value": "Rejected"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.fy === datum.lastfy"
+              },
+              {
+                "calculate": "datum.tot + (datum.status === 'unfinished' ? ' so far' : '')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": 17,
+              "dy": -10,
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "tot",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "status": "monitored"
+}

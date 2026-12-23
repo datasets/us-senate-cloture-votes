@@ -1,0 +1,100 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets)",
+  "rollCalls": {
+    "100": {
+      "count": 799,
+      "last": "1988-10-18"
+    },
+    "101": {
+      "count": 638,
+      "last": "1990-10-27"
+    },
+    "102": {
+      "count": 550,
+      "last": "1992-10-08"
+    },
+    "103": {
+      "count": 724,
+      "last": "1994-12-01"
+    },
+    "104": {
+      "count": 919,
+      "last": "1996-10-03"
+    },
+    "105": {
+      "count": 612,
+      "last": "1998-10-21"
+    },
+    "106": {
+      "count": 672,
+      "last": "2000-12-07"
+    },
+    "107": {
+      "count": 633,
+      "last": "2002-11-19"
+    },
+    "108": {
+      "count": 675,
+      "last": "2004-12-08"
+    },
+    "109": {
+      "count": 645,
+      "last": "2006-12-09"
+    },
+    "110": {
+      "count": 657,
+      "last": "2008-12-11"
+    },
+    "111": {
+      "count": 696,
+      "last": "2010-12-22"
+    },
+    "112": {
+      "count": 486,
+      "last": "2013-01-01"
+    },
+    "113": {
+      "count": 657,
+      "last": "2014-12-16"
+    },
+    "114": {
+      "count": 502,
+      "last": "2016-12-10"
+    },
+    "115": {
+      "count": 599,
+      "last": "2018-12-21"
+    },
+    "116": {
+      "count": 720,
+      "last": "2021-01-01"
+    },
+    "117": {
+      "count": 949,
+      "last": "2022-12-22"
+    },
+    "118": {
+      "count": 691,
+      "last": "2024-12-21"
+    },
+    "119": {
+      "count": 999,
+      "last": "2026-12-20"
+    }
+  },
+  "files": [
+    {
+      "name": "Sall_rollcalls.csv",
+      "url": "https://voteview.com/static/data/out/rollcalls/Sall_rollcalls.csv",
+      "bytes": 14959651,
+      "sha256": "b602829f8adc437ff23fad92a7305d676111e9f47a3a9ddeae26ed091f171242",
+      "kept": "extract only"
+    },
+    {
+      "name": "full-questions.csv",
+      "url": "https://voteview.com/api/download?rollcall_id=<ids>",
+      "kept": "question text only"
+    }
+  ]
+}
