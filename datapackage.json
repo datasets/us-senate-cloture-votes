@@ -374,7 +374,7 @@
         "width": "container",
         "height": 380,
         "padding": {
-          "right": 120
+          "right": 8
         },
         "config": {
           "view": {
@@ -416,7 +416,7 @@
           "x": {
             "field": "years",
             "type": "ordinal",
-            "title": "Two-year Congress (the latest may be unfinished)",
+            "title": "Two-year Congress",
             "sort": {
               "field": "fy",
               "op": "max",
@@ -617,39 +617,6 @@
               },
               "text": {
                 "field": "lab"
-              }
-            }
-          },
-          {
-            "transform": [
-              {
-                "filter": "datum.fy === 2013"
-              },
-              {
-                "calculate": "datum.tot + 57",
-                "as": "ypos"
-              },
-              {
-                "calculate": "'From November 2013, most nominations|need only a majority, not 60 votes'",
-                "as": "txt"
-              }
-            ],
-            "mark": {
-              "type": "text",
-              "align": "right",
-              "dx": 12,
-              "fontSize": 12,
-              "color": "#4b5563",
-              "lineBreak": "|",
-              "baseline": "middle"
-            },
-            "encoding": {
-              "y": {
-                "field": "ypos",
-                "type": "quantitative"
-              },
-              "text": {
-                "field": "txt"
               }
             }
           }
