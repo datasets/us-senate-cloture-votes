@@ -374,7 +374,10 @@
         "width": "container",
         "height": 380,
         "padding": {
-          "right": 8
+          "left": 5,
+          "top": 5,
+          "right": 8,
+          "bottom": 8
         },
         "config": {
           "view": {
@@ -635,7 +638,10 @@
         "width": "container",
         "height": 380,
         "padding": {
-          "right": 120
+          "left": 5,
+          "top": 5,
+          "right": 8,
+          "bottom": 8
         },
         "config": {
           "view": {
