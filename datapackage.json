@@ -1,7 +1,7 @@
 {
   "name": "us-senate-cloture-votes",
   "title": "US Senate Votes to End Debate (Cloture)",
-  "description": "Every US Senate vote to end debate, the way to stop a filibuster, since 1987, with totals for each Congress. The Senate has held about 330 since January 2025, the most in any Congress since 1987. Most were on nominations, which have mostly needed only a majority since 2013.",
+  "description": "Every US Senate vote to end debate, the way to stop a filibuster, since 1987, with totals for each Congress. The Senate has held about 330 in 2025–26, the most in any Congress since 1987. Most were on nominations, which have mostly needed only a majority since 2013.",
   "keywords": [
     "senate cloture votes",
     "filibuster statistics",
@@ -364,8 +364,8 @@
   "views": [
     {
       "name": "votes-per-congress",
-      "title": "The US Senate has held about 330 votes to end debate since January 2025, and nearly three in four were on nominations",
-      "description": "Votes to end debate (cloture votes) in each two-year Congress. 2025–26 has the most since 1987, though it isn't over. Votes on bills and other business peaked at 121 in 2015–16. Since 2013 most nominations have needed only a majority, so totals before and after aren't like for like.",
+      "title": "The US Senate has held about 330 votes to end debate in 2025–26, and nearly three in four were on nominations",
+      "description": "Votes to end debate (cloture votes) in each two-year Congress. 2025–26 has the most since 1987. Votes on bills and other business peaked at 121 in 2015–16. Since 2013 most nominations have needed only a majority, so totals before and after aren't like for like.",
       "resources": [
         "by-congress"
       ],
@@ -416,7 +416,7 @@
           "x": {
             "field": "years",
             "type": "ordinal",
-            "title": "Two-year Congress (2025–26 is unfinished)",
+            "title": "Two-year Congress (the latest may be unfinished)",
             "sort": {
               "field": "fy",
               "op": "max",
@@ -710,7 +710,7 @@
           "x": {
             "field": "years",
             "type": "ordinal",
-            "title": "Two-year Congress (2025–26 is unfinished)",
+            "title": "Two-year Congress (the latest may be unfinished)",
             "sort": {
               "field": "fy",
               "op": "max",

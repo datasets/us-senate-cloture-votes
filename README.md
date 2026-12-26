@@ -1,4 +1,4 @@
-The US Senate has held about 330 votes to end debate since January 2025, the most in any two-year Congress since 1987. Nearly three in four were on nominations, and since 2013 most of those have needed only a majority. This dataset lists every such vote, known as a cloture vote, since 1987, with totals for each Congress.
+The US Senate has held about 330 votes to end debate in 2025–26, the most in any two-year Congress since 1987. Nearly three in four were on nominations, and since 2013 most of those have needed only a majority. This dataset lists every such vote, known as a cloture vote, since 1987, with totals for each Congress.
 
 Updated monthly. The present Congress, the 119th, isn't over: it runs until 3 January 2027.
 
